@@ -704,6 +704,6 @@ https://github.com/Madushi200310/pawzo-backend
 
 **Better Care. Safer Pets. Stronger Connections.**
 
-Built with ❤️ for pets and the people who love them.
+Built by **Veroa**
 
 </div>
