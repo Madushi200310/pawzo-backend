@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'accepted' => ':attribute ක්ෂේත්‍රය පිළිගත යුතුය.',
+    'array' => ':attribute ක්ෂේත්‍රය ලැයිස්තුවක් විය යුතුය.',
+    'between' => ['array' => ':attribute හි අයිතම :min ත් :max ත් අතර විය යුතුය.', 'file' => ':attribute ප්‍රමාණය කිලෝබයිට් :min ත් :max ත් අතර විය යුතුය.', 'numeric' => ':attribute අගය :min ත් :max ත් අතර විය යුතුය.', 'string' => ':attribute අක්ෂර :min ත් :max ත් අතර විය යුතුය.'],
+    'boolean' => ':attribute අගය සත්‍ය හෝ අසත්‍ය විය යුතුය.',
+    'confirmed' => ':attribute තහවුරු කිරීම නොගැළපේ.',
+    'date' => ':attribute වලංගු දිනයක් විය යුතුය.',
+    'email' => ':attribute වලංගු විද්‍යුත් තැපැල් ලිපිනයක් විය යුතුය.',
+    'file' => ':attribute ගොනුවක් විය යුතුය.',
+    'image' => ':attribute රූප ගොනුවක් විය යුතුය.',
+    'integer' => ':attribute පූර්ණ සංඛ්‍යාවක් විය යුතුය.',
+    'max' => ['array' => ':attribute හි අයිතම :max කට වඩා නොතිබිය යුතුය.', 'file' => ':attribute ප්‍රමාණය කිලෝබයිට් :max ඉක්මවිය නොහැක.', 'numeric' => ':attribute අගය :max ඉක්මවිය නොහැක.', 'string' => ':attribute අක්ෂර :max ඉක්මවිය නොහැක.'],
+    'min' => ['array' => ':attribute හි අවම වශයෙන් අයිතම :min ක් තිබිය යුතුය.', 'file' => ':attribute ප්‍රමාණය අවම කිලෝබයිට් :min විය යුතුය.', 'numeric' => ':attribute අගය අවම :min විය යුතුය.', 'string' => ':attribute අවම වශයෙන් අක්ෂර :min ක් විය යුතුය.'],
+    'numeric' => ':attribute සංඛ්‍යාවක් විය යුතුය.',
+    'required' => ':attribute අවශ්‍ය වේ.',
+    'required_if' => ':other :value වන විට :attribute අවශ්‍ය වේ.',
+    'required_with' => ':values තිබෙන විට :attribute අවශ්‍ය වේ.',
+    'same' => ':attribute සහ :other එක සමාන විය යුතුය.',
+    'size' => ['array' => ':attribute හි අයිතම :size ක් තිබිය යුතුය.', 'file' => ':attribute ප්‍රමාණය කිලෝබයිට් :size විය යුතුය.', 'numeric' => ':attribute අගය :size විය යුතුය.', 'string' => ':attribute අක්ෂර :size ක් විය යුතුය.'],
+    'string' => ':attribute පෙළක් විය යුතුය.',
+    'unique' => 'මෙම :attribute දැනටමත් භාවිතයේ ඇත.',
+    'uploaded' => ':attribute උඩුගත කිරීමට නොහැකි විය.',
+    'url' => ':attribute වලංගු සබැඳියක් විය යුතුය.',
+    'attributes' => ['name' => 'නම', 'email' => 'විද්‍යුත් තැපැල් ලිපිනය', 'password' => 'මුරපදය', 'phone' => 'දුරකථන අංකය', 'date' => 'දිනය', 'image' => 'රූපය', 'photo' => 'ඡායාරූපය'],
+];
