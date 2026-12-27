@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'accepted' => ':attribute புலம் ஏற்கப்பட வேண்டும்.',
+    'array' => ':attribute புலம் ஒரு பட்டியலாக இருக்க வேண்டும்.',
+    'between' => ['array' => ':attribute இல் :min முதல் :max உருப்படிகள் இருக்க வேண்டும்.', 'file' => ':attribute :min முதல் :max கிலோபைட்டுகளுக்குள் இருக்க வேண்டும்.', 'numeric' => ':attribute :min முதல் :max வரை இருக்க வேண்டும்.', 'string' => ':attribute :min முதல் :max எழுத்துகளுக்குள் இருக்க வேண்டும்.'],
+    'boolean' => ':attribute உண்மை அல்லது பொய்யாக இருக்க வேண்டும்.',
+    'confirmed' => ':attribute உறுதிப்படுத்தல் பொருந்தவில்லை.',
+    'date' => ':attribute சரியான தேதியாக இருக்க வேண்டும்.',
+    'email' => ':attribute சரியான மின்னஞ்சல் முகவரியாக இருக்க வேண்டும்.',
+    'file' => ':attribute ஒரு கோப்பாக இருக்க வேண்டும்.',
+    'image' => ':attribute ஒரு படக் கோப்பாக இருக்க வேண்டும்.',
+    'integer' => ':attribute முழு எண்ணாக இருக்க வேண்டும்.',
+    'max' => ['array' => ':attribute இல் :max உருப்படிகளுக்கு மேல் இருக்கக்கூடாது.', 'file' => ':attribute :max கிலோபைட்டுகளை விட அதிகமாக இருக்கக்கூடாது.', 'numeric' => ':attribute :max ஐ விட அதிகமாக இருக்கக்கூடாது.', 'string' => ':attribute :max எழுத்துகளுக்கு மேல் இருக்கக்கூடாது.'],
+    'min' => ['array' => ':attribute இல் குறைந்தது :min உருப்படிகள் இருக்க வேண்டும்.', 'file' => ':attribute குறைந்தது :min கிலோபைட்டுகளாக இருக்க வேண்டும்.', 'numeric' => ':attribute குறைந்தது :min ஆக இருக்க வேண்டும்.', 'string' => ':attribute குறைந்தது :min எழுத்துகளாக இருக்க வேண்டும்.'],
+    'numeric' => ':attribute எண்ணாக இருக்க வேண்டும்.',
+    'required' => ':attribute கட்டாயம் தேவை.',
+    'required_if' => ':other :value ஆக இருக்கும்போது :attribute தேவை.',
+    'required_with' => ':values இருக்கும்போது :attribute தேவை.',
+    'same' => ':attribute மற்றும் :other ஒன்றாக இருக்க வேண்டும்.',
+    'size' => ['array' => ':attribute இல் :size உருப்படிகள் இருக்க வேண்டும்.', 'file' => ':attribute :size கிலோபைட்டுகளாக இருக்க வேண்டும்.', 'numeric' => ':attribute :size ஆக இருக்க வேண்டும்.', 'string' => ':attribute :size எழுத்துகளாக இருக்க வேண்டும்.'],
+    'string' => ':attribute உரையாக இருக்க வேண்டும்.',
+    'unique' => 'இந்த :attribute ஏற்கனவே பயன்படுத்தப்படுகிறது.',
+    'uploaded' => ':attribute பதிவேற்றம் தோல்வியடைந்தது.',
+    'url' => ':attribute சரியான இணைய முகவரியாக இருக்க வேண்டும்.',
+    'attributes' => ['name' => 'பெயர்', 'email' => 'மின்னஞ்சல் முகவரி', 'password' => 'கடவுச்சொல்', 'phone' => 'தொலைபேசி எண்', 'date' => 'தேதி', 'image' => 'படம்', 'photo' => 'புகைப்படம்'],
+];
