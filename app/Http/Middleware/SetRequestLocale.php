@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Lang;
+use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 class SetRequestLocale
@@ -21,7 +23,17 @@ class SetRequestLocale
         App::setLocale($locale);
 
         try {
-            return $next($request);
+            $response = $next($request);
+
+            if ($response instanceof JsonResponse) {
+                $catalog = Lang::get('responses');
+                $response->setData($this->localizeMessages(
+                    $response->getData(true),
+                    is_array($catalog) ? $catalog : [],
+                ));
+            }
+
+            return $response;
         } finally {
             App::setLocale($previousLocale);
         }
@@ -59,5 +71,24 @@ class SetRequestLocale
         $base = strtolower(explode('-', trim($locale), 2)[0]);
 
         return in_array($base, self::SUPPORTED, true) ? $base : null;
+    }
+
+    /** @param array<string, mixed> $catalog */
+    private function localizeMessages(mixed $value, array $catalog, ?string $key = null): mixed
+    {
+        if (is_string($value) && ($key === 'message' || $key === 'errors')) {
+            return $catalog[$value] ?? $value;
+        }
+
+        if (! is_array($value)) {
+            return $value;
+        }
+
+        foreach ($value as $childKey => $child) {
+            $context = $key === 'errors' ? 'errors' : (string) $childKey;
+            $value[$childKey] = $this->localizeMessages($child, $catalog, $context);
+        }
+
+        return $value;
     }
 }
