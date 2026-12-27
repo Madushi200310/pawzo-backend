@@ -15,7 +15,7 @@ class ProfileController extends Controller
     public function show(Request $request): JsonResponse
     {
         return response()->json([
-            'message' => 'Profile fetched successfully.',
+            'message' => __('messages.profile_fetched'),
             'user' => $request->user(),
         ]);
     }
@@ -31,7 +31,7 @@ class ProfileController extends Controller
         $user->save();
 
         return response()->json([
-            'message' => 'Profile updated successfully.',
+            'message' => __('messages.profile_updated'),
             'user'    => $user->fresh(),
         ]);
     }

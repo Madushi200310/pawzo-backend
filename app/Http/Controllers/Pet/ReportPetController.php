@@ -38,7 +38,7 @@ class ReportPetController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Report submitted successfully. Our team will review it.',
+            'message' => __('messages.report_submitted'),
             'report'  => $report,
         ], 201);
     }

@@ -19,21 +19,21 @@ class LoginController extends Controller
         // Social-login users may have no password, so check for that too
         if (! $user || ! $user->password || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email' => [__('messages.credentials_incorrect')],
             ]);
         }
 
         // Admins can deactivate fake/suspicious accounts
         if (! $user->is_active) {
             return response()->json([
-                'message' => 'Your account has been deactivated. Please contact support.',
+                'message' => __('messages.account_deactivated'),
             ], 403);
         }
 
         // Must verify email with the OTP first
         if (! $user->email_verified_at) {
             return response()->json([
-                'message' => 'Please verify your email before logging in.',
+                'message' => __('messages.verify_email'),
                 'email_not_verified' => true,
             ], 403);
         }
@@ -41,7 +41,7 @@ class LoginController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Login successful.',
+            'message' => __('messages.login_successful'),
             'user' => $user,
             'token' => $token,
         ]);
@@ -52,6 +52,6 @@ class LoginController extends Controller
         // Revoke only the token used for this request
         $request->user()->currentAccessToken()->delete();
 
-        return response()->json(['message' => 'Logged out successfully.']);
+        return response()->json(['message' => __('messages.logout_successful')]);
     }
 }
