@@ -20,4 +20,13 @@ return [
     'not_found' => 'සොයාගත නොහැක.',
     'validation_failed' => 'ලබාදුන් දත්ත වලංගු නොවේ.',
     'resource_not_found' => 'සම්පත සොයාගත නොහැක.',
+    'user_activated' => ':name පරිශීලක ගිණුම සක්‍රිය කරන ලදී.',
+    'user_deactivated_logged_out' => ':name පරිශීලක ගිණුම අක්‍රිය කර සියලු සැසිවලින් ඉවත් කරන ලදී.',
+    'user_promoted_admin' => ':name පරිශීලකයා පරිපාලක තනතුරට පත් කරන ලදී.',
+    'admin_role_removed' => ':name ගේ පරිපාලක භූමිකාව ඉවත් කරන ලදී.',
+    'user_deleted' => ':name පරිශීලකයා මකා දමන ලදී.',
+    'notifications_marked_read' => '{1} දැනුම්දීමක් කියවූ බව සලකුණු කරන ලදී.|[2,*] දැනුම්දීම් :count ක් කියවූ බව සලකුණු කරන ලදී.',
+    'social_redirect' => ':provider වෙත යළි යොමු කරන්න',
+    'social_auth_failed' => ':provider හරහා සත්‍යාපනය කිරීමට නොහැකි විය.',
+    'social_login_success' => ':provider හරහා සාර්ථකව පිවිසුණි.',
 ];

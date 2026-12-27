@@ -22,8 +22,8 @@ class OtpMail extends Mailable
     {
         return new Envelope(
             subject: $this->type === 'password_reset'
-                ? 'Your Pawzo password reset code'
-                : 'Verify your Pawzo account',
+                ? __('mail.password_reset_subject')
+                : __('mail.verify_subject'),
         );
     }
 

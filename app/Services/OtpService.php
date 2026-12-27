@@ -46,7 +46,9 @@ class OtpService
             'expires_at' => now()->addMinutes(self::EXPIRY_MINUTES),
         ]);
 
-        Mail::to($user->email)->send(new OtpMail($code, $type, self::EXPIRY_MINUTES));
+        Mail::to($user->email)
+            ->locale(app()->getLocale())
+            ->send(new OtpMail($code, $type, self::EXPIRY_MINUTES));
     }
 
     /**

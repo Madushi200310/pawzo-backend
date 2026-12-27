@@ -20,4 +20,13 @@ return [
     'not_found' => 'Not found.',
     'validation_failed' => 'The given data was invalid.',
     'resource_not_found' => 'Resource not found.',
+    'user_activated' => 'User :name activated.',
+    'user_deactivated_logged_out' => 'User :name deactivated and logged out.',
+    'user_promoted_admin' => 'User :name promoted to admin.',
+    'admin_role_removed' => 'Admin role removed from :name.',
+    'user_deleted' => 'User :name deleted.',
+    'notifications_marked_read' => '{1} Marked :count notification as read.|[2,*] Marked :count notifications as read.',
+    'social_redirect' => 'Redirect to :provider',
+    'social_auth_failed' => 'Failed to authenticate with :provider.',
+    'social_login_success' => 'Login via :provider successful.',
 ];

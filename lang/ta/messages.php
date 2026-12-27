@@ -20,4 +20,13 @@ return [
     'not_found' => 'காணப்படவில்லை.',
     'validation_failed' => 'வழங்கப்பட்ட தரவு தவறானது.',
     'resource_not_found' => 'வளம் காணப்படவில்லை.',
+    'user_activated' => ':name பயனர் கணக்கு செயல்படுத்தப்பட்டது.',
+    'user_deactivated_logged_out' => ':name பயனர் கணக்கு செயலிழக்கப்பட்டு வெளியேற்றப்பட்டது.',
+    'user_promoted_admin' => ':name நிர்வாகிப் பொறுப்புக்கு உயர்த்தப்பட்டார்.',
+    'admin_role_removed' => ':name அவர்களின் நிர்வாகிப் பொறுப்பு நீக்கப்பட்டது.',
+    'user_deleted' => ':name பயனர் நீக்கப்பட்டார்.',
+    'notifications_marked_read' => '{1} அறிவிப்பு படித்ததாகக் குறிக்கப்பட்டது.|[2,*] :count அறிவிப்புகள் படித்ததாகக் குறிக்கப்பட்டன.',
+    'social_redirect' => ':provider க்கு திருப்பிவிடவும்',
+    'social_auth_failed' => ':provider மூலம் அங்கீகரிக்க முடியவில்லை.',
+    'social_login_success' => ':provider வழியாக உள்நுழைவு வெற்றிகரமானது.',
 ];
