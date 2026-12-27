@@ -71,7 +71,9 @@ class NotificationController extends Controller
         $count = $service->markAllAsRead($request->user());
 
         return response()->json([
-            'message' => "Marked {$count} notification(s) as read.",
+            'message' => trans_choice('messages.notifications_marked_read', $count, [
+                'count' => $count,
+            ]),
             'count' => $count,
         ]);
     }

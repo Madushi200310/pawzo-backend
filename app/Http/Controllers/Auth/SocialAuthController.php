@@ -44,7 +44,7 @@ class SocialAuthController extends Controller
             ->getTargetUrl();
 
         return response()->json([
-            'message' => "Redirect to {$label}",
+            'message' => __('messages.social_redirect', ['provider' => $label]),
             'redirect_url' => $url,
         ]);
     }
@@ -116,7 +116,7 @@ class SocialAuthController extends Controller
             $this->logProviderFailure($provider, $exception);
 
             return response()->json([
-                'message' => "Failed to authenticate with {$label}.",
+                'message' => __('messages.social_auth_failed', ['provider' => $label]),
             ], 401);
         }
 
@@ -214,7 +214,7 @@ class SocialAuthController extends Controller
             $token = $user->createToken('auth_token')->plainTextToken;
 
             return response()->json([
-                'message' => "Login via {$label} successful.",
+                'message' => __('messages.social_login_success', ['provider' => $label]),
                 'user' => $user->fresh(),
                 'token' => $token,
             ]);

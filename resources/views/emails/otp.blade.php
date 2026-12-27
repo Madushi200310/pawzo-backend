@@ -4,13 +4,13 @@
     <h2>Pawzo</h2>
 
     @if ($type === 'password_reset')
-        <p>Use this code to reset your password:</p>
+        <p>{{ __('mail.password_reset_instruction') }}</p>
     @else
-        <p>Use this code to verify your account:</p>
+        <p>{{ __('mail.verify_instruction') }}</p>
     @endif
 
     <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">{{ $code }}</p>
 
-    <p>This code expires in {{ $expiryMinutes }} minutes. If you didn't request it, you can ignore this email.</p>
+    <p>{{ __('mail.expiry_notice', ['minutes' => $expiryMinutes]) }}</p>
 </body>
 </html>
