@@ -39,7 +39,7 @@ class PetController extends Controller
         $pet = $request->user()->pets()->create($request->validated());
 
         return response()->json([
-            'message' => 'Pet created successfully.',
+            'message' => __('messages.pet_created'),
             'pet'     => $pet->load('photos'),
         ], 201);
     }
@@ -67,7 +67,7 @@ class PetController extends Controller
         $pet->update($request->validated());
 
         return response()->json([
-            'message' => 'Pet updated successfully.',
+            'message' => __('messages.pet_updated'),
             'pet'     => $pet->fresh()->load('photos'),
         ]);
     }
@@ -91,7 +91,7 @@ class PetController extends Controller
         $pet->delete();
 
         return response()->json([
-            'message' => 'Pet deleted successfully.',
+            'message' => __('messages.pet_deleted'),
         ]);
     }
 
@@ -128,7 +128,7 @@ class PetController extends Controller
         }
 
         return response()->json([
-            'message' => 'Photos uploaded successfully.',
+            'message' => __('messages.photos_uploaded'),
             'photos'  => $created,
             'pet'     => $pet->fresh()->load('photos'),
         ], 201);
@@ -163,7 +163,7 @@ class PetController extends Controller
         }
 
         return response()->json([
-            'message' => 'Photo deleted successfully.',
+            'message' => __('messages.photo_deleted'),
             'pet'     => $pet->fresh()->load('photos'),
         ]);
     }
