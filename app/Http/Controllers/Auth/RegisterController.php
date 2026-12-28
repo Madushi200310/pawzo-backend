@@ -24,7 +24,7 @@ class RegisterController extends Controller
         $otp->send($user, 'email_verification');
 
         return response()->json([
-            'message' => 'Registration successful. Please check your email for the verification code.',
+            'message' => __('messages.registration_successful'),
             'email' => $user->email,
         ], 201);
     }

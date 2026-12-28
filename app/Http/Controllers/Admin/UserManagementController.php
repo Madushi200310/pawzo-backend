@@ -83,7 +83,7 @@ class UserManagementController extends Controller
         $user->update(['is_active' => true]);
 
         return response()->json([
-            'message' => "User {$user->name} activated.",
+            'message' => __('messages.user_activated', ['name' => $user->name]),
             'user'    => $user,
         ]);
     }
@@ -115,7 +115,7 @@ class UserManagementController extends Controller
         $user->tokens()->delete();
 
         return response()->json([
-            'message' => "User {$user->name} deactivated and logged out.",
+            'message' => __('messages.user_deactivated_logged_out', ['name' => $user->name]),
             'user'    => $user,
         ]);
     }
@@ -132,7 +132,7 @@ class UserManagementController extends Controller
         $user->update(['role' => 'admin']);
 
         return response()->json([
-            'message' => "User {$user->name} promoted to admin.",
+            'message' => __('messages.user_promoted_admin', ['name' => $user->name]),
             'user'    => $user,
         ]);
     }
@@ -159,7 +159,7 @@ class UserManagementController extends Controller
         $user->update(['role' => 'user']);
 
         return response()->json([
-            'message' => "Admin role removed from {$user->name}.",
+            'message' => __('messages.admin_role_removed', ['name' => $user->name]),
             'user'    => $user,
         ]);
     }
@@ -189,7 +189,9 @@ class UserManagementController extends Controller
 
             DB::commit();
 
-            return response()->json(['message' => "User {$user->name} deleted."]);
+            return response()->json([
+                'message' => __('messages.user_deleted', ['name' => $user->name]),
+            ]);
         } catch (\Throwable $e) {
             DB::rollBack();
             return response()->json([
