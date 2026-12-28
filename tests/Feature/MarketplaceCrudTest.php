@@ -54,15 +54,26 @@ class MarketplaceCrudTest extends TestCase
     {
         $seller = $this->user();
 
-        Business::create([
-            'user_id' => $seller->id,
-            'business_type_id' => $this->businessType()->id,
-            'name' => 'Approved Test Business',
-            'phone' => '0700000000',
-            'email' => $seller->email,
-            'status' => 'approved',
-            'approved_at' => now(),
-        ]);
+        foreach (['pet-product-sellers', 'pet-sellers'] as $slug) {
+            $type = BusinessType::firstOrCreate(
+                ['slug' => $slug],
+                [
+                    'name' => ucwords(str_replace('-', ' ', $slug)),
+                    'is_active' => true,
+                    'sort_order' => 0,
+                ]
+            );
+
+            Business::create([
+                'user_id' => $seller->id,
+                'business_type_id' => $type->id,
+                'name' => 'Approved Test Business',
+                'phone' => '0700000000',
+                'email' => $seller->email,
+                'status' => 'approved',
+                'approved_at' => now(),
+            ]);
+        }
 
         return $seller;
     }

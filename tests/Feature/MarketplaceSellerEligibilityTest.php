@@ -35,25 +35,31 @@ class MarketplaceSellerEligibilityTest extends TestCase
         ], $attributes));
     }
 
-    private function business(User $user, string $status): void
+    private function business(
+        User $user,
+        string $status,
+        array $slugs = ['pet-product-sellers', 'pet-sellers']
+    ): void
     {
-        $type = BusinessType::firstOrCreate(
-            ['slug' => 'eligibility-test'],
-            [
-                'name' => 'Eligibility Test',
-                'is_active' => true,
-                'sort_order' => 0,
-            ],
-        );
+        foreach ($slugs as $slug) {
+            $type = BusinessType::firstOrCreate(
+                ['slug' => $slug],
+                [
+                    'name' => ucwords(str_replace('-', ' ', $slug)),
+                    'is_active' => true,
+                    'sort_order' => 0,
+                ]
+            );
 
-        Business::create([
-            'user_id' => $user->id,
-            'business_type_id' => $type->id,
-            'name' => 'Eligibility Test Business',
-            'phone' => '0700000000',
-            'email' => $user->email,
-            'status' => $status,
-        ]);
+            Business::create([
+                'user_id' => $user->id,
+                'business_type_id' => $type->id,
+                'name' => 'Eligibility Test Business',
+                'phone' => '0700000000',
+                'email' => $user->email,
+                'status' => $status,
+            ]);
+        }
     }
 
     private function assertCreationBlocked(): void
@@ -126,4 +132,69 @@ class MarketplaceSellerEligibilityTest extends TestCase
                 ->assertUnauthorized();
         }
     }
+public function test_product_seller_cannot_create_pet_listing(): void
+{
+    $user = $this->seller();
+
+    $type = BusinessType::firstOrCreate(
+        ['slug' => 'pet-product-sellers'],
+        [
+            'name' => 'Pet Product Sellers',
+            'is_active' => true,
+            'sort_order' => 6,
+        ]
+    );
+
+    Business::create([
+        'user_id' => $user->id,
+        'business_type_id' => $type->id,
+        'name' => 'Test Product Business',
+        'phone' => '0700000000',
+        'email' => $user->email,
+        'status' => 'approved',
+    ]);
+
+    $this->actingAs($user, 'sanctum');
+
+    $this->postJson('/api/pet-sales', [])
+        ->assertForbidden();
+}
+public function test_pet_seller_cannot_create_product(): void
+{
+    $user = $this->seller();
+
+    $this->business($user, 'approved', ['pet-sellers']);
+    $this->actingAs($user, 'sanctum');
+
+    $this->postJson('/api/products', [])
+        ->assertForbidden();
+
+    $this->postJson('/api/pet-sales', [])
+        ->assertUnprocessable();
+}
+
+public function test_groomer_cannot_create_marketplace_listings(): void
+{
+    $user = $this->seller();
+
+    $this->business($user, 'approved', ['pet-groomers']);
+    $this->actingAs($user, 'sanctum');
+
+    $this->assertCreationBlocked();
+}
+
+public function test_inactive_business_type_cannot_create_product(): void
+{
+    $user = $this->seller();
+
+    $this->business($user, 'approved', ['pet-product-sellers']);
+
+    BusinessType::where('slug', 'pet-product-sellers')
+        ->update(['is_active' => false]);
+
+    $this->actingAs($user, 'sanctum');
+
+    $this->postJson('/api/products', [])
+        ->assertForbidden();
+}
 }
