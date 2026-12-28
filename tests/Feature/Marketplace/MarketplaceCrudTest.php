@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Marketplace;
 
 use App\Models\Business;
 use App\Models\BusinessType;
