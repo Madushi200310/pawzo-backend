@@ -265,4 +265,31 @@ class MarketplaceCrudTest extends TestCase
                 'contact_phone',
             ]);
     }
+public function test_other_users_cannot_view_business_documents(): void
+{
+    $owner = $this->user();
+
+    $business = Business::create([
+        'user_id' => $owner->id,
+        'business_type_id' => $this->businessType()->id,
+        'name' => 'Document Privacy Test',
+        'phone' => '0700000000',
+        'email' => $owner->email,
+        'status' => 'approved',
+    ]);
+
+    $business->documents()->create([
+        'document_type' => 'Business Registration',
+        'file_path' => 'business_documents/test.pdf',
+        'original_name' => 'test.pdf',
+        'mime_type' => 'application/pdf',
+        'file_size' => 100,
+    ]);
+
+    $this->actingAs($this->user(), 'sanctum');
+
+    $this->getJson("/api/businesses/{$business->id}")
+        ->assertOk()
+        ->assertJsonMissingPath('data.documents');
+}
 }

@@ -134,17 +134,33 @@ class BusinessController extends Controller
     {
         $user = $request->user();
 
-        $isOwner = $user && $business->user_id === $user->id;
-        $isAdmin = $user && $user->isAdmin();
+        $isOwner = $user
+            && (int) $business->user_id === (int) $user->id;
+
+        $isAdmin = $user
+            && $user->isAdmin()
+            && $user->is_active
+            && $user->email_verified_at !== null;
+
         $isApproved = $business->isApproved();
 
-        if (!$isOwner && !$isAdmin && !$isApproved) {
-            return response()->json(['message' => 'Not found.'], 404);
+        if (! $isOwner && ! $isAdmin && ! $isApproved) {
+            return response()->json([
+                'message' => 'Not found.',
+            ], 404);
         }
 
-        $business->load('businessType', 'documents', 'user:id,name,email');
+        $business->load('businessType', 'user:id,name,email');
 
-        return response()->json(['data' => $business]);
+        if ($isOwner || $isAdmin) {
+            $business->load('documents');
+        } else {
+            $business->unsetRelation('documents');
+        }
+
+        return response()->json([
+            'data' => $business,
+        ]);
     }
 
     /**
