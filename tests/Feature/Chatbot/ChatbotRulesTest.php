@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Chatbot;
 
 use App\Services\ChatbotService;
 use Illuminate\Support\Facades\Http;
