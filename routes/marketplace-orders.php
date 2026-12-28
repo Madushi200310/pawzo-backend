@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\MarketplaceOrderController;
+use App\Http\Controllers\Marketplace\MarketplaceOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api')
