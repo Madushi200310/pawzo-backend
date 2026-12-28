@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Chatbot;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\ChatbotConversation;
 use App\Models\ChatbotMessage;

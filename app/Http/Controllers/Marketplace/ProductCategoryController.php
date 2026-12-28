@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Marketplace;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\ProductCategory;
 use Illuminate\Http\Request;
