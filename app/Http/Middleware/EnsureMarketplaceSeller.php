@@ -10,14 +10,13 @@ class EnsureMarketplaceSeller
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $isListingCreation = $request->isMethod('POST')
-            && in_array(
-                $request->path(),
-                ['api/products', 'api/pet-sales'],
-                true,
-            );
+        $requiredBusinessSlug = match ($request->path()) {
+            'api/products' => 'pet-product-sellers',
+            'api/pet-sales' => 'pet-sellers',
+            default => null,
+        };
 
-        if (! $isListingCreation) {
+        if (! $request->isMethod('POST') || $requiredBusinessSlug === null) {
             return $next($request);
         }
 
@@ -38,7 +37,15 @@ class EnsureMarketplaceSeller
             ], 403);
         }
 
-        if (! $user->businesses()->where('status', 'approved')->exists()) {
+        $hasApprovedBusiness = $user->businesses()
+            ->where('status', 'approved')
+            ->whereHas('businessType', function ($query) use ($requiredBusinessSlug) {
+                $query->where('slug', $requiredBusinessSlug)
+                    ->where('is_active', true);
+            })
+            ->exists();
+
+        if (! $hasApprovedBusiness) {
             return response()->json([
                 'message' => 'An approved business is required to create marketplace listings.',
             ], 403);
