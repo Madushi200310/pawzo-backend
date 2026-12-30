@@ -57,9 +57,9 @@ class BusinessController extends Controller
             'website'          => 'nullable|url|max:255',
 
             // Documents
-            'documents'                 => 'required|array|min:1|max:5',
-            'documents.*.type'          => 'required|string|max:100',
-            'documents.*.file'          => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:10240', // 10MB
+            'documents'        => 'required|array|min:1|max:5',
+            'documents.*.type' => 'required|string|max:100',
+            'documents.*.file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:10240',
         ]);
 
         // Ensure the business type is active
@@ -98,10 +98,14 @@ class BusinessController extends Controller
                 'submitted_at'     => now(),
             ]);
 
-            // Store documents
+            // Store documents in private storage
             foreach ($validated['documents'] as $doc) {
                 $file = $doc['file'];
-                $path = $file->store("business_documents/{$business->id}", 'public');
+
+                $path = $file->store(
+                    "business_documents/{$business->id}",
+                    'local'
+                );
 
                 BusinessDocument::create([
                     'business_id'   => $business->id,
@@ -122,6 +126,7 @@ class BusinessController extends Controller
 
         } catch (\Throwable $e) {
             DB::rollBack();
+
             return response()->json([
                 'message' => 'Failed to submit application.',
                 'error'   => $e->getMessage(),
@@ -130,7 +135,8 @@ class BusinessController extends Controller
     }
 
     /**
-     * Show a business (owner or admin sees everything; public sees approved only).
+     * Show a business (owner or admin sees everything;
+     * public sees approved only).
      */
     public function show(Request $request, Business $business)
     {
@@ -166,13 +172,16 @@ class BusinessController extends Controller
     }
 
     /**
-     * Update own business (only while pending, or if rejected → resubmit).
+     * Update own business
+     * (only while pending, or if rejected → resubmit).
      */
     public function update(Request $request, Business $business)
     {
         // Ensure owner
         if ($business->user_id !== $request->user()->id) {
-            return response()->json(['message' => 'Unauthorized.'], 403);
+            return response()->json([
+                'message' => 'Unauthorized.',
+            ], 403);
         }
 
         if ($business->isApproved()) {
@@ -206,16 +215,62 @@ class BusinessController extends Controller
     public function destroy(Request $request, Business $business)
     {
         if ($business->user_id !== $request->user()->id) {
-            return response()->json(['message' => 'Unauthorized.'], 403);
+            return response()->json([
+                'message' => 'Unauthorized.',
+            ], 403);
         }
 
-        // Delete documents from storage
+        // Delete documents from private storage
         foreach ($business->documents as $doc) {
-            Storage::disk('public')->delete($doc->file_path);
+            Storage::disk('local')->delete($doc->file_path);
         }
 
         $business->delete();
 
-        return response()->json(['message' => 'Business deleted.']);
+        return response()->json([
+            'message' => 'Business deleted.',
+        ]);
     }
+public function downloadDocument(
+    Request $request,
+    Business $business,
+    BusinessDocument $document
+) {
+    $user = $request->user();
+
+    $isOwner = $user
+        && (int) $business->user_id === (int) $user->id;
+
+    $isAdmin = $user
+        && $user->isAdmin();
+
+    $isVerifiedUser = $user
+        && $user->is_active
+        && $user->email_verified_at !== null;
+
+    if (! $isVerifiedUser || (! $isOwner && ! $isAdmin)) {
+        abort(404);
+    }
+
+    // Ensure the document belongs to the requested business.
+    if ((int) $document->business_id !== (int) $business->id) {
+        abort(404);
+    }
+
+    $disk = Storage::disk('local');
+
+    if (! $disk->exists($document->file_path)) {
+        abort(404);
+    }
+
+    return $disk->download(
+        $document->file_path,
+        $document->original_name,
+        [
+            'Content-Type' => 'application/octet-stream',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]
+    );
+}
 }

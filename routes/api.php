@@ -253,6 +253,11 @@ Route::middleware('auth:sanctum')->group(function () {
         BusinessController::class, 'destroy',
     ]);
 
+    // Secure business document download
+    Route::get('/businesses/{business}/documents/{document}', [
+        BusinessController::class, 'downloadDocument',
+    ]);
+
     // Member 3: products
     Route::post('/products', [ProductController::class, 'store']);
     Route::put('/products/{product}', [ProductController::class, 'update']);
