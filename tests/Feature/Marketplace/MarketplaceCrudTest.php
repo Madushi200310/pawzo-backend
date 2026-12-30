@@ -29,6 +29,7 @@ class MarketplaceCrudTest extends TestCase
         parent::setUp();
 
         Storage::fake('public');
+        Storage::fake('local');
     }
 
     private function user(): User
@@ -104,7 +105,8 @@ class MarketplaceCrudTest extends TestCase
 
         $document = $created->json('business.documents.0.file_path');
         $this->assertNotEmpty($document);
-        Storage::disk('public')->assertExists($document);
+        Storage::disk('local')->assertExists($document);
+        Storage::disk('public')->assertMissing($document);
 
         $this->getJson("/api/businesses/{$id}")
             ->assertOk()
@@ -129,7 +131,7 @@ class MarketplaceCrudTest extends TestCase
         $this->deleteJson("/api/businesses/{$id}")->assertOk();
 
         $this->assertDatabaseMissing('businesses', ['id' => $id]);
-        Storage::disk('public')->assertMissing($document);
+        Storage::disk('local')->assertMissing($document);
     }
 
     public function test_product_owner_crud_and_other_user_permissions(): void
@@ -291,5 +293,57 @@ public function test_other_users_cannot_view_business_documents(): void
     $this->getJson("/api/businesses/{$business->id}")
         ->assertOk()
         ->assertJsonMissingPath('data.documents');
+}
+public function test_business_document_download_permissions(): void
+{
+    $owner = $this->user();
+
+    $business = Business::create([
+        'user_id' => $owner->id,
+        'business_type_id' => $this->businessType()->id,
+        'name' => 'Secure Document Test',
+        'phone' => '0700000000',
+        'email' => $owner->email,
+        'status' => 'approved',
+    ]);
+
+    $path = "business_documents/{$business->id}/test.pdf";
+
+    Storage::disk('local')->put($path, 'Test document');
+
+    $document = $business->documents()->create([
+        'document_type' => 'Business Registration',
+        'file_path' => $path,
+        'original_name' => 'test.pdf',
+        'mime_type' => 'application/pdf',
+        'file_size' => 13,
+    ]);
+
+    $url = "/api/businesses/{$business->id}/documents/{$document->id}";
+
+    // Guest cannot download
+    $this->getJson($url)->assertUnauthorized();
+
+    // Owner can download
+    $this->actingAs($owner, 'sanctum');
+
+    $this->get($url)
+        ->assertOk()
+        ->assertDownload('test.pdf');
+
+    // Other users cannot download
+    $this->actingAs($this->user(), 'sanctum');
+
+    $this->getJson($url)->assertNotFound();
+
+    // Admin can download
+    $admin = $this->user();
+    $admin->update(['role' => 'admin']);
+
+    $this->actingAs($admin, 'sanctum');
+
+    $this->get($url)
+        ->assertOk()
+        ->assertDownload('test.pdf');
 }
 }
