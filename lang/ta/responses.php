@@ -232,6 +232,9 @@ return [
     'Use a new request ID for a different announcement.' => 'வேறு அறிவிப்புக்கு புதிய கோரிக்கை அடையாள எண்ணைப் பயன்படுத்தவும்.',
     'You cannot request your own pet rental listing.' => 'உங்கள் சொந்த செல்லப்பிராணி வாடகைப் பட்டியலுக்கு கோரிக்கை விடுக்க முடியாது.',
     'The product stock cannot be restored.' => 'தயாரிப்பின் இருப்பை மீட்டமைக்க முடியாது.',
+    'Business application resubmitted successfully. Awaiting admin approval.' => 'வணிக விண்ணப்பம் வெற்றிகரமாக மீண்டும் சமர்ப்பிக்கப்பட்டது. நிர்வாக ஒப்புதலுக்காக காத்திருக்கிறது.',
+    'Only rejected businesses can be resubmitted.' => 'நிராகரிக்கப்பட்ட வணிக விண்ணப்பங்களை மட்டுமே மீண்டும் சமர்ப்பிக்க முடியும்.',
+    'This business type is no longer active.' => 'இந்த வணிக வகை இனி செயலில் இல்லை.',
     'Forbidden' => 'அனுமதி இல்லை.',
     'Not Found' => 'காணப்படவில்லை.',
 ];

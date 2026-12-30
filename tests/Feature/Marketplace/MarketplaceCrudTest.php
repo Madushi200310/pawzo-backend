@@ -346,4 +346,91 @@ public function test_business_document_download_permissions(): void
         ->assertOk()
         ->assertDownload('test.pdf');
 }
+public function test_business_creation_validates_phone_number(): void
+{
+    $owner = $this->user();
+    $type = $this->businessType();
+
+    $this->actingAs($owner, 'sanctum');
+
+    $invalidPhones = [
+        '0770000000fff',
+        'abcdefghij',
+        '077123',
+        '077123456789',
+        '',
+    ];
+
+    foreach ($invalidPhones as $phone) {
+        $this->postJson('/api/businesses', [
+            'business_type_id' => $type->id,
+            'name' => 'Phone Validation Test',
+            'phone' => $phone,
+            'email' => $owner->email,
+            'documents' => [
+                [
+                    'type' => 'Business Registration',
+                    'file' => UploadedFile::fake()->image('document.png'),
+                ],
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['phone']);
+    }
+
+    $this->assertDatabaseMissing('businesses', [
+        'user_id' => $owner->id,
+    ]);
+
+    $this->postJson('/api/businesses', [
+        'business_type_id' => $type->id,
+        'name' => 'Phone Validation Test',
+        'phone' => '+94771234567',
+        'email' => $owner->email,
+        'documents' => [
+            [
+                'type' => 'Business Registration',
+                'file' => UploadedFile::fake()->image('document.png'),
+            ],
+        ],
+    ])
+        ->assertCreated()
+        ->assertJsonPath('business.phone', '+94771234567');
+}
+public function test_business_update_validates_phone_number(): void
+{
+    $owner = $this->user();
+
+    $business = Business::create([
+        'user_id' => $owner->id,
+        'business_type_id' => $this->businessType()->id,
+        'name' => 'Phone Update Test',
+        'phone' => '0771234567',
+        'email' => $owner->email,
+        'status' => 'pending',
+    ]);
+
+    $this->actingAs($owner, 'sanctum');
+
+    foreach (['0770000000fff', 'abc', '077123', ''] as $phone) {
+        $this->putJson("/api/businesses/{$business->id}", [
+            'phone' => $phone,
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['phone']);
+    }
+
+    $this->assertDatabaseHas('businesses', [
+        'id' => $business->id,
+        'phone' => '0771234567',
+    ]);
+
+    foreach (['0761234567', '0112345678', '+94771234567'] as $phone) {
+        $this->putJson("/api/businesses/{$business->id}", [
+            'phone' => $phone,
+        ])
+            ->assertOk()
+            ->assertJsonPath('business.phone', $phone);
+    }
+}
 }

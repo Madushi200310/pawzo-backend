@@ -249,6 +249,10 @@ Route::middleware('auth:sanctum')->group(function () {
         BusinessController::class, 'update',
     ]);
 
+    Route::post('/businesses/{business}/resubmit', [
+        BusinessController::class, 'resubmit',
+    ]);
+
     Route::delete('/businesses/{business}', [
         BusinessController::class, 'destroy',
     ]);
