@@ -232,6 +232,9 @@ return [
     'Use a new request ID for a different announcement.' => 'වෙනත් නිවේදනයක් සඳහා නව ඉල්ලීම් හැඳුනුම් අංකයක් භාවිත කරන්න.',
     'You cannot request your own pet rental listing.' => 'ඔබගේම සුරතල් කුලී දැන්වීම සඳහා ඉල්ලීමක් කළ නොහැක.',
     'The product stock cannot be restored.' => 'නිෂ්පාදන තොගය යළි පිහිටුවීමට නොහැක.',
+    'Business application resubmitted successfully. Awaiting admin approval.' => 'ව්‍යාපාර අයදුම්පත සාර්ථකව නැවත ඉදිරිපත් කරන ලදී. පරිපාලක අනුමැතිය බලාපොරොත්තුවෙන් ඇත.',
+    'Only rejected businesses can be resubmitted.' => 'නැවත ඉදිරිපත් කළ හැක්කේ ප්‍රතික්ෂේප කළ ව්‍යාපාර අයදුම්පත් පමණි.',
+    'This business type is no longer active.' => 'මෙම ව්‍යාපාර වර්ගය තවදුරටත් සක්‍රිය නොවේ.',
     'Forbidden' => 'අවසර නැත.',
     'Not Found' => 'සොයාගත නොහැක.',
 ];

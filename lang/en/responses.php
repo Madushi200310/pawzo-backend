@@ -232,6 +232,9 @@ return [
     'Use a new request ID for a different announcement.' => 'Use a new request ID for a different announcement.',
     'You cannot request your own pet rental listing.' => 'You cannot request your own pet rental listing.',
     'The product stock cannot be restored.' => 'The product stock cannot be restored.',
+    'Business application resubmitted successfully. Awaiting admin approval.' => 'Business application resubmitted successfully. Awaiting admin approval.',
+    'Only rejected businesses can be resubmitted.' => 'Only rejected businesses can be resubmitted.',
+    'This business type is no longer active.' => 'This business type is no longer active.',
     'Forbidden' => 'Forbidden',
     'Not Found' => 'Not Found',
 ];
